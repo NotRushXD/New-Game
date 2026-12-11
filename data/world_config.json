@@ -1,0 +1,110 @@
+{
+  "default_seed": 421907,
+  "chunk_size_meters": 32.0,
+  "chunk_grid_resolution": 16,
+  "world_radius_chunks": 16,
+  "load_radius_chunks": 2,
+  "water_level": -0.6,
+  "continents": [
+    {
+      "id": "verdania",
+      "name": "Verdania",
+      "center": [-140.0, -140.0],
+      "radius": 180.0,
+      "countries": [
+        { "id": "blossom_vale", "name": "Blossom Vale", "biome": "temperate", "center": [-160.0, -100.0] },
+        { "id": "mirewood", "name": "Mirewood", "biome": "swamp", "center": [-100.0, -180.0] }
+      ]
+    },
+    {
+      "id": "solmara",
+      "name": "Solmara",
+      "center": [140.0, -140.0],
+      "radius": 180.0,
+      "countries": [
+        { "id": "sandscar", "name": "Sandscar", "biome": "desert", "center": [160.0, -100.0] },
+        { "id": "emberland", "name": "Emberland", "biome": "volcanic", "center": [110.0, -190.0] }
+      ]
+    },
+    {
+      "id": "frostheim",
+      "name": "Frostheim",
+      "center": [-140.0, 140.0],
+      "radius": 180.0,
+      "countries": [
+        { "id": "whitepeak", "name": "Whitepeak", "biome": "snow", "center": [-140.0, 140.0] }
+      ]
+    },
+    {
+      "id": "noxterra",
+      "name": "Noxterra",
+      "center": [140.0, 140.0],
+      "radius": 180.0,
+      "countries": [
+        { "id": "noctis", "name": "Noctis", "biome": "tropical", "center": [140.0, 140.0] }
+      ]
+    }
+  ],
+  "biomes": {
+    "temperate": {
+      "name": "Temperate",
+      "texture": "res://assets/textures/ground_temperate.png",
+      "ground_color": "#62b25c",
+      "tree_foliage": "#4ca64c",
+      "tree_trunk": "#6e4e37",
+      "stone_color": "#8e929e",
+      "elevation_scale": 3.5,
+      "tree_density": 0.35
+    },
+    "tropical": {
+      "name": "Tropical",
+      "texture": "res://assets/textures/ground_tropical.png",
+      "ground_color": "#3a9e56",
+      "tree_foliage": "#2b8744",
+      "tree_trunk": "#7a5838",
+      "stone_color": "#7b848c",
+      "elevation_scale": 4.2,
+      "tree_density": 0.45
+    },
+    "desert": {
+      "name": "Desert",
+      "texture": "res://assets/textures/ground_desert.png",
+      "ground_color": "#debc74",
+      "tree_foliage": "#5c9e4c",
+      "tree_trunk": "#8a6d4b",
+      "stone_color": "#c9a679",
+      "elevation_scale": 2.8,
+      "tree_density": 0.12
+    },
+    "snow": {
+      "name": "Snow",
+      "texture": "res://assets/textures/ground_snow.png",
+      "ground_color": "#e4eef8",
+      "tree_foliage": "#3e6e64",
+      "tree_trunk": "#544034",
+      "stone_color": "#9ca8b8",
+      "elevation_scale": 5.0,
+      "tree_density": 0.25
+    },
+    "swamp": {
+      "name": "Swamp",
+      "texture": "res://assets/textures/ground_swamp.png",
+      "ground_color": "#546c48",
+      "tree_foliage": "#415938",
+      "tree_trunk": "#4a3b30",
+      "stone_color": "#69736b",
+      "elevation_scale": 1.8,
+      "tree_density": 0.32
+    },
+    "volcanic": {
+      "name": "Volcanic",
+      "texture": "res://assets/textures/ground_volcanic.png",
+      "ground_color": "#3e363a",
+      "tree_foliage": "#d9572b",
+      "tree_trunk": "#2b2528",
+      "stone_color": "#4f464a",
+      "elevation_scale": 5.5,
+      "tree_density": 0.16
+    }
+  }
+}

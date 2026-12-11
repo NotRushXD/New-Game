@@ -1,0 +1,68 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/world/chunk_manager.gd" id="2_chunk_mgr"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player_scene"]
+[ext_resource type="Script" path="res://scripts/player/isometric_camera.gd" id="4_cam"]
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="5_touch"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="6_hud_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="7_settings_scene"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
+sky_top_color = Color(0.32, 0.58, 0.88, 1)
+sky_horizon_color = Color(0.72, 0.85, 0.96, 1)
+ground_bottom_color = Color(0.24, 0.34, 0.42, 1)
+ground_horizon_color = Color(0.68, 0.8, 0.9, 1)
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ProceduralSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 3
+ambient_light_color = Color(0.75, 0.82, 0.92, 1)
+ambient_light_energy = 0.55
+fog_enabled = true
+fog_light_color = Color(0.72, 0.84, 0.94, 1)
+fog_density = 0.008
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 24, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.15
+shadow_enabled = true
+directional_shadow_max_distance = 70.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Player" parent="." instance=ExtResource("3_player_scene")]
+
+[node name="ChunkManager" type="Node3D" parent="."]
+script = ExtResource("2_chunk_mgr")
+player_path = NodePath("../Player")
+
+[node name="IsometricCamera" type="Node3D" parent="."]
+script = ExtResource("4_cam")
+target_path = NodePath("../Player")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TouchControls" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_touch")
+player_path = NodePath("../../Player")
+
+[node name="HUD" parent="CanvasLayer" instance=ExtResource("6_hud_scene")]
+settings_menu_path = NodePath("../SettingsMenu")
+
+[node name="SettingsMenu" parent="CanvasLayer" instance=ExtResource("7_settings_scene")]

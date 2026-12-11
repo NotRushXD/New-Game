@@ -1,0 +1,29 @@
+{
+  "presets": {
+    "low": {
+      "label": "Low",
+      "render_scale": 0.75,
+      "shadows": false,
+      "effects": false,
+      "lod_bias": 0.6,
+      "msaa": 0
+    },
+    "medium": {
+      "label": "Medium",
+      "render_scale": 0.9,
+      "shadows": true,
+      "effects": true,
+      "lod_bias": 1.0,
+      "msaa": 0
+    },
+    "high": {
+      "label": "High",
+      "render_scale": 1.0,
+      "shadows": true,
+      "effects": true,
+      "lod_bias": 1.4,
+      "msaa": 1
+    }
+  },
+  "fps_options": [60, 90, 120]
+}
